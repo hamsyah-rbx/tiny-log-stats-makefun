@@ -1,6 +1,9 @@
-import glob,json
-f=glob.glob("/input/*")[0]
-d={}
-for l in open(f):
- if l.strip():r=json.loads(l);d.setdefault(r["k"],[]).append(r["v"])
-open("/output/"+f[7:-2]+"out","w").writelines(f"{k} {len(v)} {sum(v)} {min(v)} {max(v)}\n"for k,v in sorted(d.items()))
+import json, glob
+for file in glob.glob('/input/*'):
+    data = {}
+    for line in open(file):
+        if line.strip():
+            line = json.loads(line)
+            data.setdefault(line.get('k'), []).append(line.get('v'))
+    for key, value in sorted(data.items()):
+        print(key, len(value), sum(value), min(value), max(value), file=open(file.replace('in', 'out'), 'a'))
