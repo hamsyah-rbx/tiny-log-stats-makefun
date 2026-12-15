@@ -1,4 +1,4 @@
-import json, glob
+import glob, json
 for file in glob.glob('/input/*'):
     data = {}
     for line in open(file):
