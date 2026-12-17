@@ -1,7 +1,7 @@
 
-import glob, json
-for row in glob.glob('/input/*'):
+import json, glob
+for line in glob.glob('/input/*'):
     data = {}
-    [data.setdefault(json.loads(row).get('k'), []).append(json.loads(row).get('v')) for row in open(row) if row.split()]
+    [data.setdefault(json.loads(line).get('k'), []).append(json.loads(line).get('v')) for line in open(line) if line.split()]
     for key, value in sorted(data.items()):
-        print(key, len(value), sum(value), min(value), max(value), file = open('out'.join(row.split('in')), 'a'))
+        print(key, len(value), sum(value), min(value), max(value), file = open('out'.join(line.split('in')), 'a'))
